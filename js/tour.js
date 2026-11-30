@@ -9,7 +9,7 @@
    The people, places and pins are an illustration, not live data. */
 import * as THREE from './vendor/three.module.min.js';
 import { LAND } from './land.js';
-import { createMapUI } from './mapui.js?v=28';   // versioned with the page, so a cached old copy is never mixed in
+import { createMapUI } from './mapui.js?v=29';   // versioned with the page, so a cached old copy is never mixed in
 
 const root = document.documentElement;
 const story = document.querySelector('.story');
@@ -1220,13 +1220,19 @@ pinSpots.forEach((s) => { s.far = Math.hypot(s.p.x, s.p.z); s.phase = rr(0, 6.28
     if (s.phone) kept.push(s);
   }
 }
+// your own pin: it drops onto the map, north of the river, when the Post button lights up
+const MINE = v(4.6, 0, -3.2);
+{
+  for (let i = pinSpots.length - 1; i > 0; i--) if (Math.hypot(pinSpots[i].p.x - MINE.x, pinSpots[i].p.z - MINE.z) < GAP * 1.4) pinSpots.splice(i, 1);
+  pinSpots.push({ p: MINE, s: 1.5, mine: true, phone: true, far: 0, phase: 0 });
+}
 pinSpots.sort((a, b) => a.p.z - b.p.z);            // far ones first, so nearer pins are drawn over them
 // The pin itself is the app's own: a flat picture that always faces the camera, standing on its point.
 // Like the app, each pin shows its meetup's activity: one set of pins per emoji.
-const PIN_EMOJI = ['🏃', '☕', '🏃☕️', '🚶', '⚽', '🧘', '🚶☕', '🎲', '🚴', '🏊', '🎾', '🍕', '🚴🍕'];      // some are two things in a row, like the app
+const PIN_EMOJI = ['🏃', '☕', '🏃☕️', '🚶', '⚽', '🧘', '🚶☕', '🎲', '🚴', '🏊', '🎾', '🍕', '🚴🍕', '🙋'];   // the last one is yours      // some are two things in a row, like the app
 const pinCounts = PIN_EMOJI.map(() => 0);
 pinSpots.forEach((spot, i) => {
-  spot.k = spot.home ? PIN_EMOJI.indexOf('🏃☕️') : (i * 7) % PIN_EMOJI.length;
+  spot.k = spot.mine ? PIN_EMOJI.length - 1 : spot.home ? PIN_EMOJI.indexOf('🏃☕️') : (i * 7) % (PIN_EMOJI.length - 1);
   spot.j = pinCounts[spot.k]++;
 });
 const pinPlane = new THREE.PlaneGeometry(0.75, 1).translate(0, 0.5 - 14 / 256, 0);
@@ -1801,16 +1807,18 @@ function frame() {
     londonMap.material.opacity = mapIn;
     dummy.quaternion.copy(camera.quaternion);
     pinSpots.forEach((spot, i) => {
-      const pop = narrow && !spot.phone ? 0 : spot.home ? smooth(0.85, 0.885, p) : clamp((reachNow - spot.far) / 1.6);
+      const pop = spot.mine ? clamp((u - 0.94) / 0.02) : narrow && !spot.phone ? 0 : spot.home ? smooth(0.85, 0.885, p) : clamp((reachNow - spot.far) / 1.6);
       const k = pop <= 0 ? 0 : backOut(pop) * size * spot.s;
       dummy.position.copy(spot.p);
       dummy.position.y = pop > 0 ? (0.5 + 0.5 * Math.sin(t * 1.7 + spot.phase)) * size * 0.1 : 0;
+      if (spot.mine) dummy.position.y += (1 - smooth(0.94, 0.958, u)) * size * 4;        // your pin drops in from above
       dummy.scale.setScalar(Math.max(k, 0.0001));
       dummy.updateMatrix();
       pinMeshes[spot.k].setMatrixAt(spot.j, dummy.matrix);
     });
     for (const m of pinMeshes) m.instanceMatrix.needsUpdate = true;
     const ring = (t * 0.5) % 1;
+    pulse.position.set(u > 0.955 ? MINE.x : 0, 0.06, u > 0.955 ? MINE.z : 0);   // the ring moves to your pin once it lands
     pulse.scale.setScalar(size * 0.45 * (1 + ring * 5));
     pulse.material.opacity = smooth(0.87, 0.9, p) * (1 - ring) * 0.8;
   }
