@@ -9,7 +9,7 @@
    The people, places and pins are an illustration, not live data. */
 import * as THREE from './vendor/three.module.min.js';
 import { LAND } from './land.js';
-import { createMapUI } from './mapui.js?v=32';   // versioned with the page, so a cached old copy is never mixed in
+import { createMapUI } from './mapui.js?v=33';   // versioned with the page, so a cached old copy is never mixed in
 
 const root = document.documentElement;
 const story = document.querySelector('.story');
@@ -1858,6 +1858,7 @@ world.visible = false;
 if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
 else window.addEventListener('resize', resize);
 window.addEventListener('scroll', kick, { passive: true });
+const endScreen = document.querySelector('.front--end');
 // From the top of the page, the first scroll down glides straight to the start of the tour,
 // so the animation comes up quickly instead of after a whole screen of scrolling.
 {
@@ -1870,6 +1871,14 @@ window.addEventListener('scroll', kick, { passive: true });
     if (down && y > 6 && y < start - 30) {
       gliding = performance.now() + 900;
       window.scrollTo({ top: start, behavior: 'smooth' });
+      return;
+    }
+    // and once the tour has finished, the next scroll down glides to the same first screen again
+    const finished = start + storyHeight - H;
+    const endTop = endScreen ? Math.round(endScreen.getBoundingClientRect().top + y - barHeight) : 0;
+    if (endScreen && down && y > finished + 6 && y < endTop - 30) {
+      gliding = performance.now() + 900;
+      window.scrollTo({ top: endTop, behavior: 'smooth' });
     }
   }, { passive: true });
 }
