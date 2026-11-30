@@ -481,7 +481,7 @@ body {
 .foot { background: transparent; color: rgb(255 255 255 / .8); text-align: center; padding: 8px 16px calc(32px + env(safe-area-inset-bottom)); font-size: .85rem; }
 .foot a { color: #fff; }
 .foot p + p { margin-top: 6px; }
-.tour .front { min-height: calc(100vh - 56px); min-height: calc(100svh - 56px - env(safe-area-inset-top)); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.tour .front { min-height: calc(100vh - 56px - 64px); min-height: calc(100svh - 56px - 64px - env(safe-area-inset-top)); display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .tour .front > * { flex: none; }
 .tour .front__form { width: 100%; }
 @media (min-width: 761px) { .tour .cap--top { top: auto; } }
