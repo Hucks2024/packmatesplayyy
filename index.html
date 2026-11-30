@@ -15,7 +15,7 @@
   <link rel="icon" href="images/icon.png">
   <link rel="apple-touch-icon" href="images/apple-icon.png">
   <link rel="preload" href="fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=29">
+  <link rel="stylesheet" href="css/styles.css?v=31">
   <script>
     /* The 3D tour runs only where the browser can draw it. Visitors who asked their device for less motion
        get the still page with a "See it in 3D" button instead. ?3d=0 switches it off, ?3d=1 forces it on. */
@@ -36,7 +36,7 @@
         }
       } catch (e) { return; }
       root.classList.add('tour');
-      ['js/vendor/three.module.min.js', 'js/land.js', 'js/tour.js?v=29'].forEach(function (href) {
+      ['js/vendor/three.module.min.js', 'js/land.js', 'js/tour.js?v=31'].forEach(function (href) {
         var link = document.createElement('link');
         link.rel = 'modulepreload'; link.href = href;
         document.head.appendChild(link);
@@ -47,24 +47,41 @@
 <body>
   <a class="skip" href="#how">Skip to the page</a>
 
+  <!-- Header and top of the page as on packmates.live -->
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Packmates, back to the top">
-      <img src="images/icon.png" alt="" width="34" height="34">
-      <span>packmates</span>
-    </a>
-    <nav class="topbar__nav" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#rules">House rules</a>
-      <a href="#faq">Questions</a>
-    </nav>
-    <a class="btn btn--white btn--small" href="https://www.packmates.live">Join free</a>
+    <div class="topbar__in">
+      <a class="brand" href="#top" aria-label="Packmates, home">
+        <span class="nav-mark"><svg viewBox="136 74 240 344" width="17" height="25" aria-hidden="true"><path d="M256 74 q-120 0 -120 120 q0 90 120 224 q120 -134 120 -224 q0 -120 -120 -120 Z" fill="#fff"/><g fill="#6d28d9"><g transform="translate(256 236) scale(0.62)"><circle cx="0" cy="-78" r="32"/><path d="M0 -34 Q40 -34 44 12 Q48 52 38 66 Q20 74 0 74 Q-20 74 -38 66 Q-48 52 -44 12 Q-40 -34 0 -34 Z"/></g><g transform="translate(186 250) scale(0.48)"><circle cx="0" cy="-78" r="32"/><path d="M0 -34 Q40 -34 44 12 Q48 52 38 66 Q20 74 0 74 Q-20 74 -38 66 Q-48 52 -44 12 Q-40 -34 0 -34 Z"/></g><g transform="translate(326 250) scale(0.48)"><circle cx="0" cy="-78" r="32"/><path d="M0 -34 Q40 -34 44 12 Q48 52 38 66 Q20 74 0 74 Q-20 74 -38 66 Q-48 52 -44 12 Q-40 -34 0 -34 Z"/></g></g></svg></span>
+        <span class="brand__word">packmates</span>
+      </a>
+      <nav class="topbar__nav" aria-label="Top">
+        <a class="nav-link" href="https://www.packmates.live/info">Info</a>
+        <a class="nav-signin" href="https://www.packmates.live/login">Sign up</a>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
+    <section class="front">
+      <div class="app-tile"><svg viewBox="136 74 240 344" width="43" height="62" aria-hidden="true"><path d="M256 74 q-120 0 -120 120 q0 90 120 224 q120 -134 120 -224 q0 -120 -120 -120 Z" fill="#fff"/><g fill="#6d28d9"><g transform="translate(256 236) scale(0.62)"><circle cx="0" cy="-78" r="32"/><path d="M0 -34 Q40 -34 44 12 Q48 52 38 66 Q20 74 0 74 Q-20 74 -38 66 Q-48 52 -44 12 Q-40 -34 0 -34 Z"/></g><g transform="translate(186 250) scale(0.48)"><circle cx="0" cy="-78" r="32"/><path d="M0 -34 Q40 -34 44 12 Q48 52 38 66 Q20 74 0 74 Q-20 74 -38 66 Q-48 52 -44 12 Q-40 -34 0 -34 Z"/></g><g transform="translate(326 250) scale(0.48)"><circle cx="0" cy="-78" r="32"/><path d="M0 -34 Q40 -34 44 12 Q48 52 38 66 Q20 74 0 74 Q-20 74 -38 66 Q-48 52 -44 12 Q-40 -34 0 -34 Z"/></g></g></svg></div>
+      <h1 class="front__title">find your people</h1>
+      <p class="live-pill"><span class="live-dot" aria-hidden="true"></span><span>Meetups made simple</span><span aria-hidden="true">🌍</span></p>
+      <form class="front__form" action="https://www.packmates.live/login" method="get">
+        <label for="signin-email" class="field-label">Your email</label>
+        <input id="signin-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required class="pill-input">
+        <button type="submit" class="pill-btn pill-black">Continue</button>
+      </form>
+      <div class="front__store">
+        <a href="https://apps.apple.com/app/packmates/id6822292523"><img src="images/app-store.svg" alt="Download on the App Store" width="135" height="40"></a>
+      </div>
+      <a class="front__scroll" href="#how-tour"><span aria-hidden="true"></span>Scroll to see how it works</a>
+      <a class="btn btn--line optin" href="?3d=1">See it in 3D</a>
+    </section>
+
     <!-- The tour. With 3D on (html.tour) this section is very tall and the stage sticks to the screen:
          scrolling moves the camera through the story, and each .cap card shows for its part of the scroll.
          Without 3D the same cards are simply stacked as a normal page. See js/tour.js. -->
-    <section class="story" aria-label="How Packmates works">
+    <section class="story" id="how-tour" aria-label="How Packmates works">
       <div class="stage">
         <canvas class="stage__canvas" aria-hidden="true"></canvas>
         <div class="stage__shade" aria-hidden="true"></div>
@@ -73,16 +90,9 @@
         <div class="wash" aria-hidden="true"></div>
 
         <div class="caps">
-          <article class="cap cap--hero" data-from="-1" data-to="0.12">
-            <p class="cap__kicker">Meetups made simple.</p>
-            <h1>find your people</h1>
-            <p class="cap__lead">A free map of meetups near you.</p>
-            <div class="cap__cta">
-              <a class="store" href="https://apps.apple.com/app/packmates/id6822292523"><img src="images/app-store.svg" alt="Download on the App Store" width="135" height="40"></a>
-              <a class="btn btn--line" href="https://www.packmates.live">Open the map</a>
-            </div>
-            <p class="cap__scroll" aria-hidden="true"><span></span>Scroll to see how it works</p>
-            <a class="btn btn--line optin" href="?3d=1">See it in 3D</a>
+          <article class="cap cap--big cap--top" data-from="-1" data-to="0.125">
+            <h2>Meetups made simple.</h2>
+            <p>Here's how it works.</p>
           </article>
 
           <article class="cap cap--big cap--top" data-from="0.14" data-to="0.29">
@@ -138,72 +148,30 @@
       </div>
     </section>
 
-    <section class="band" id="how">
-      <div class="wrap">
-        <p class="eyebrow">How it works</p>
-        <ol class="steps">
-          <li class="reveal"><span class="steps__icon">📍</span><h3>Find a meetup</h3><p>Open the map. Every pin is something happening near you: a walk, a run, a coffee.</p></li>
-          <li class="reveal"><span class="steps__icon">🙌</span><h3>Tap I'm in</h3><p>One tap and you're on the list. You can see who else is coming. Can't go? Tap <em>I can't go now</em>.</p></li>
-          <li class="reveal"><span class="steps__icon">🤘</span><h3>Turn up</h3><p>Meet in public, look for the faces from the app, and get going. After your first meetup you can post your own.</p></li>
-        </ol>
-      </div>
+    <section class="howcard" id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="sr-only">How it works</h2>
+      <ol class="card howcard__list">
+        <li><span aria-hidden="true">📍</span><span>Find a meetup</span></li>
+        <li><span aria-hidden="true">🙌</span><span>Tap I'm in</span></li>
+        <li><span aria-hidden="true">🤘</span><span>Turn up</span></li>
+      </ol>
     </section>
 
-    <section class="band band--tint" id="rules">
-      <div class="wrap split">
-        <div class="reveal">
-          <p class="eyebrow">House rules</p>
-          <h2 class="title">Simple, and the same for everyone.</h2>
-          <p class="diamond"><span>💎</span><strong>Everyone is Diamond+</strong> Everyone is treated equally in this app.</p>
-        </div>
-        <ul class="rules reveal">
-          <li>18+ only.</li>
-          <li>Be kind.</li>
-          <li>Meet in public.</li>
-          <li>A photo of your face, so people know who to look for.</li>
-          <li>No selling or advertising.</li>
-          <li>No means no.</li>
-          <li class="rules__flag">🚩 3 reports = banned for life.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="band" id="faq">
-      <div class="wrap wrap--narrow">
-        <p class="eyebrow">Questions</p>
-        <h2 class="title">Tap one.</h2>
-        <div class="faq">
-          <details class="reveal"><summary>What is Packmates?</summary><p>A free map of meetups. Pick one. Turn up. Nobody can message you.</p></details>
-          <details class="reveal"><summary>Who is it for?</summary><p>Everyone. Anyone 18 or over can join, and the host can choose an age range for their meetup.</p></details>
-          <details class="reveal"><summary>How do I go to a meetup?</summary><p>Tap a pin on the Map. Tap <strong>I'm in</strong>. Turn up. Can't go? Tap <strong>I can't go now</strong>.</p></details>
-          <details class="reveal"><summary>How do I post a meetup?</summary><p>Tap <strong>Post</strong> and answer a few questions. You can post after your first meetup.</p></details>
-          <details class="reveal"><summary>How do I stay safe?</summary><p>Stay in public. Tell a friend where you are. Feels wrong? Leave.</p></details>
-          <details class="reveal"><summary>Someone was rude</summary><p>Tap <strong>🚩 Report or block</strong> under their name. Blocking hides you from each other.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="finale">
-      <div class="wrap reveal">
-        <img src="images/icon-512.png" alt="" width="96" height="96">
-        <h2>Ready?</h2>
-        <p>Find your people. It's free.</p>
-        <div class="cap__cta">
-          <a class="store" href="https://apps.apple.com/app/packmates/id6822292523"><img src="images/app-store.svg" alt="Download on the App Store" width="135" height="40"></a>
-          <a class="btn btn--white" href="https://www.packmates.live">Join free</a>
-        </div>
-      </div>
+    <section class="nearby" aria-labelledby="map-heading">
+      <h2 id="map-heading" class="nearby__title">what's on near you</h2>
+      <a class="nearby__map" href="https://www.packmates.live">
+        <img src="images/map-preview.svg" alt="A map with meetup pins near you" width="1080" height="960" loading="lazy">
+        <span class="nearby__open">Open the map 🗺️</span>
+      </a>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <p><a href="https://www.packmates.live/info">Info</a> · <a href="https://www.packmates.live">packmates.live</a></p>
-      <p>Packmates.live Ltd, company number 17555312, registered in England and Wales.</p>
-      <p class="foot__small">The 3D scenes and the pins on the world map are an illustration of how the app works, not live data.</p>
-    </div>
+    <p><a href="https://www.packmates.live/info">Info</a> · <a href="https://www.packmates.live/terms">Terms</a> · <a href="https://www.packmates.live/privacy">Privacy</a> · <a href="https://www.packmates.live">packmates.live</a></p>
+    <p>Packmates.live Ltd, company number 17555312, registered in England and Wales.</p>
+    <p class="foot__small">The scenes and pins in the tour show how the app works; they are not live data.</p>
   </footer>
 
-  <script src="js/main.js?v=29" defer></script>
+  <script src="js/main.js?v=31" defer></script>
 </body>
 </html>

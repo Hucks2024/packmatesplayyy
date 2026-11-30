@@ -56,7 +56,7 @@ const faceSVG = ([skin, shirt, hair]) => `<svg viewBox="0 0 40 40" aria-hidden="
   </g></svg>`;
 
 // The map itself: a made-up neighbourhood, 1600 x 1600, with a park in the middle.
-function mapSVG() {
+export function mapSVG() {
   const blocks = [];
   for (let y = 40; y < 1600; y += 150) for (let x = 40; x < 1600; x += 170) {
     if (rnd() < 0.12) continue;
