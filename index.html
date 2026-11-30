@@ -15,7 +15,7 @@
   <link rel="icon" href="images/icon.png">
   <link rel="apple-touch-icon" href="images/apple-icon.png">
   <link rel="preload" href="fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=33">
+  <link rel="stylesheet" href="css/styles.css?v=34">
   <script>
     /* The 3D tour runs only where the browser can draw it. Visitors who asked their device for less motion
        get the still page with a "See it in 3D" button instead. ?3d=0 switches it off, ?3d=1 forces it on. */
@@ -36,7 +36,7 @@
         }
       } catch (e) { return; }
       root.classList.add('tour');
-      ['js/vendor/three.module.min.js', 'js/land.js', 'js/tour.js?v=33'].forEach(function (href) {
+      ['js/vendor/three.module.min.js', 'js/land.js', 'js/tour.js?v=34'].forEach(function (href) {
         var link = document.createElement('link');
         link.rel = 'modulepreload'; link.href = href;
         document.head.appendChild(link);
@@ -161,6 +161,7 @@
       <div class="front__store">
         <a href="https://apps.apple.com/app/packmates/id6822292523"><img src="images/app-store.svg" alt="Download on the App Store" width="135" height="40"></a>
       </div>
+      <a class="front__scroll front__scroll--up" href="#how-tour"><span aria-hidden="true"></span>Scroll up to see how it works</a>
     </section>
   </main>
 
@@ -170,6 +171,6 @@
     <p class="foot__small">The scenes and pins in the tour show how the app works; they are not live data.</p>
   </footer>
 
-  <script src="js/main.js?v=33" defer></script>
+  <script src="js/main.js?v=34" defer></script>
 </body>
 </html>

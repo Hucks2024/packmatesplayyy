@@ -485,5 +485,4 @@ body {
 .tour .front > * { flex: none; }
 .tour .front__form { width: 100%; }
 @media (min-width: 761px) { .tour .cap--top { top: auto; } }
-.front--end { padding-bottom: 40px; }
-.tour .front--end { min-height: calc(100vh - 56px); min-height: calc(100svh - 56px - env(safe-area-inset-top)); }
+.front__scroll--up span::after { animation-direction: reverse; }    /* the same screen at the end: the hint points back up */
