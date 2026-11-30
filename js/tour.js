@@ -9,7 +9,7 @@
    The people, places and pins are an illustration, not live data. */
 import * as THREE from './vendor/three.module.min.js';
 import { LAND } from './land.js';
-import { createMapUI } from './mapui.js?v=27';   // versioned with the page, so a cached old copy is never mixed in
+import { createMapUI } from './mapui.js?v=28';   // versioned with the page, so a cached old copy is never mixed in
 
 const root = document.documentElement;
 const story = document.querySelector('.story');
@@ -279,6 +279,35 @@ function fuse(group, castsOnPhone) {
   m.userData.bake = true;
   group.add(m);
 }
+// Body parts turned on a lathe from a side profile (radius at each height), so arms and legs taper,
+// the chest is wider than the waist, calves and the jaw have shape. Profiles run bottom to top.
+const LATHES = new Map();
+function lathe(key, pts, segs = 24) {
+  if (!LATHES.has(key)) {
+    const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0001), y)), segs);
+    g.computeVertexNormals();
+    LATHES.set(key, g);
+  }
+  return LATHES.get(key);
+}
+const BODY = {
+  pelvis: lathe('pelvis', [[0, -0.075], [0.1, -0.068], [0.142, -0.02], [0.15, 0.05], [0.138, 0.12], [0.128, 0.16], [0, 0.165]]),
+  torso: lathe('torso', [[0, 0.115], [0.13, 0.12], [0.127, 0.19], [0.14, 0.27], [0.16, 0.37], [0.168, 0.44], [0.162, 0.5], [0.13, 0.55], [0.07, 0.585], [0, 0.59]]),
+  head: lathe('head', [[0, 0.018], [0.032, 0.022], [0.056, 0.045], [0.07, 0.075], [0.084, 0.11], [0.093, 0.15], [0.094, 0.18], [0.086, 0.21], [0.066, 0.235], [0.034, 0.248], [0, 0.251]]),
+  upperArm: lathe('upperArm', [[0, -0.3], [0.03, -0.292], [0.036, -0.25], [0.043, -0.14], [0.047, -0.05], [0.04, 0.0], [0, 0.02]]),
+  sleeveShort: lathe('sleeveShort', [[0, -0.135], [0.05, -0.13], [0.052, -0.06], [0.056, 0.0], [0.04, 0.03], [0, 0.04]]),
+  forearm: lathe('forearm', [[0, -0.262], [0.022, -0.255], [0.025, -0.21], [0.033, -0.1], [0.036, -0.03], [0.03, 0.0], [0, 0.012]]),
+  thigh: lathe('thigh', [[0, -0.445], [0.046, -0.435], [0.05, -0.39], [0.062, -0.24], [0.074, -0.09], [0.074, 0.0], [0, 0.035]]),
+  shorts: lathe('shorts', [[0, -0.215], [0.07, -0.21], [0.078, -0.12], [0.08, 0.0], [0, 0.04]]),
+  // hair: a crown that follows the head's shape down to a forehead hairline, and the back and sides lower down
+  hairTop: lathe('hairTop', [[0.095, 0.188], [0.1, 0.205], [0.094, 0.224], [0.077, 0.243], [0.045, 0.258], [0, 0.263]], 28),
+  hairBack: (() => {
+    const g = new THREE.LatheGeometry([[0.084, 0.1], [0.099, 0.125], [0.104, 0.16], [0.103, 0.19], [0.099, 0.207]].map(([r, y]) => new THREE.Vector2(r, y)), 22, 1.15, Math.PI * 2 - 2.3);
+    g.computeVertexNormals();
+    return g;
+  })(),
+  shin: lathe('shin', [[0, -0.44], [0.03, -0.43], [0.031, -0.38], [0.045, -0.24], [0.052, -0.14], [0.05, -0.06], [0.042, 0.0], [0, 0.012]]),
+};
 function person(o = {}) {
   const skin = mat(o.skin ?? pick(SKINS), 0.6);
   const top = mat(o.top ?? pick(TOPS), 0.85);
@@ -291,62 +320,64 @@ function person(o = {}) {
   const hips = new THREE.Group();
   hips.position.y = 0.92;
   g.add(hips);
-  // body: a chest wider than the waist, a neck
-  mesh(capsule(0.14, 0.2), top, hips, [0, 0.36, 0], [1.18, 1, 0.72]);
-  mesh(capsule(0.125, 0.06), bottom, hips, [0, 0.05, 0], [1.12, 1, 0.78]);
-  mesh(G.cyl, skin, hips, [0, 0.6, 0], [0.043, 0.1, 0.043]);
+  // the body: hips and a chest wider than the waist, flatter front to back than side to side; a neck
+  mesh(BODY.pelvis, bottom, hips, [0, 0, 0], [1, 1, 0.68]);
+  mesh(BODY.torso, top, hips, [0, 0, 0], [1, 1, 0.66]);
+  mesh(G.cyl, skin, hips, [0, 0.61, 0.005], [0.042, 0.09, 0.042]);
   if (o.gilet) {                       // a quarter-zip gilet: a stand-up collar, a short silver zip, quilting
-    mesh(G.cyl, top, hips, [0, 0.6, 0.004], [0.075, 0.06, 0.07]);
-    mesh(G.box, mat(0xd7d7e0, 0.3), hips, [0, 0.5, 0.102], [0.012, 0.12, 0.008]);
-    for (const y of [0.3, 0.4, 0.5]) mesh(G.cyl, mat(0x2e1c10, 0.9), hips, [0, y, 0], [0.167, 0.01, 0.103]);
+    mesh(G.cyl, top, hips, [0, 0.6, 0.004], [0.07, 0.06, 0.066]);
+    mesh(G.box, mat(0xd7d7e0, 0.3), hips, [0, 0.5, 0.104], [0.012, 0.12, 0.008]);
+    for (const y of [0.3, 0.4, 0.48]) mesh(G.cyl, mat(0x2e1c10, 0.9), hips, [0, y, 0], [0.168, 0.01, 0.112]);
   }
-  // the head: skull, jaw, nose, ears, eyes, brows, a small smile, hair
+  // the head: an egg with a chin, nose, ears, eyes, brows, a small smile; hair that fits it
   const head = new THREE.Group();
-  head.position.y = 0.62;
+  head.position.y = 0.635;
   hips.add(head);
-  mesh(G.sphere, skin, head, [0, 0.13, 0], [0.098, 0.12, 0.108]);
-  mesh(G.sphere, skin, head, [0, 0.075, 0.03], [0.072, 0.065, 0.075]);
-  mesh(G.sphere, skin, head, [0, 0.12, 0.106], [0.016, 0.022, 0.02]);
+  mesh(BODY.head, skin, head, [0, 0, 0], [1, 1, 1.1]);
+  mesh(G.sphere, skin, head, [0, 0.118, 0.1], [0.013, 0.024, 0.019]);
   for (const s of [1, -1]) {
-    mesh(G.sphere, skin, head, [s * 0.097, 0.125, 0], [0.014, 0.026, 0.02]);
-    mesh(G.sphere, white, head, [s * 0.036, 0.15, 0.088], 0.016);
-    mesh(G.sphere, iris, head, [s * 0.036, 0.15, 0.1], 0.0095);
-    mesh(G.box, hair, head, [s * 0.037, 0.178, 0.095], [0.036, 0.007, 0.012], [0, 0, -s * 0.08]);
+    mesh(G.sphere, skin, head, [s * 0.091, 0.135, -0.004], [0.011, 0.027, 0.019]);
+    mesh(G.sphere, white, head, [s * 0.034, 0.148, 0.091], [0.016, 0.012, 0.012]);
+    mesh(G.sphere, iris, head, [s * 0.034, 0.148, 0.1], 0.0085);
+    mesh(G.box, hair, head, [s * 0.036, 0.172, 0.096], [0.034, 0.007, 0.012], [0, 0, -s * 0.08]);
   }
-  mesh(SMILE, lip, head, [0, 0.083, 0.104], 0.018, [0.25, 0, Math.PI]);
-  mesh(HAIR_CAP, hair, head, [0, 0.135, -0.01], [0.105, 0.128, 0.118], [-0.35, 0, 0]);
-  mesh(G.sphere, hair, head, [0, 0.12, -0.035], [0.1, 0.112, 0.092]);
+  mesh(SMILE, lip, head, [0, 0.082, 0.083], 0.017, [0.25, 0, Math.PI]);
+  mesh(BODY.hairTop, hair, head, [0, 0, 0], [1, 1, 1.1]);
+  mesh(BODY.hairBack, hair, head, [0, 0, 0], [1, 1, 1.1]);
   const style = o.style ?? Math.floor(rnd() * 3);
-  if (style === 1) mesh(G.sphere, hair, head, [0, 0.235, -0.075], 0.05);                              // a bun
-  if (style === 2) mesh(capsule(0.035, 0.12), hair, head, [0, 0.07, -0.13], 1, [0.35, 0, 0]);       // a ponytail
+  if (style === 1) mesh(G.sphere, hair, head, [0, 0.235, -0.07], 0.046);                              // a bun
+  if (style === 2) mesh(capsule(0.032, 0.12), hair, head, [0, 0.09, -0.12], 1, [0.35, 0, 0]);       // a ponytail
   const limb = (side) => {
     const arm = new THREE.Group();
-    arm.position.set(side * 0.205, 0.5, 0);
+    arm.position.set(side * 0.19, 0.5, 0);
     hips.add(arm);
-    const tee = o.sleeves === false ? skin : top;
-    mesh(G.sphere, sleeve || tee, arm, [0, 0, 0], 0.058);
-    if (!sleeve && o.sleeves !== false) mesh(capsule(0.05, 0.07), top, arm, [0, -0.07, 0]);
-    mesh(capsule(0.042, 0.19), sleeve || skin, arm, [0, -0.14, 0]);
+    const short = !sleeve && o.sleeves !== false;
+    mesh(G.sphere, sleeve || (o.sleeves === false ? skin : top), arm, [0, -0.005, 0], [0.055, 0.058, 0.052]);   // the shoulder
+    if (short) mesh(BODY.sleeveShort, top, arm, [0, 0, 0], [1, 1, 0.92]);
+    mesh(BODY.upperArm, sleeve || skin, arm, [0, 0, 0], [1, 1, 0.9]);
     const elbow = new THREE.Group();
     elbow.position.y = -0.29;
     arm.add(elbow);
-    mesh(capsule(0.037, 0.17), sleeve || skin, elbow, [0, -0.13, 0]);
-    mesh(G.sphere, skin, elbow, [0, -0.27, 0.005], [0.035, 0.05, 0.022]);
+    mesh(BODY.forearm, sleeve || skin, elbow, [0, 0, 0], [1, 1, 0.85]);
+    // a hand: palm, fingers together, a thumb
+    mesh(G.sphere, skin, elbow, [0, -0.285, 0.004], [0.027, 0.036, 0.013]);
+    mesh(capsule(0.012, 0.035), skin, elbow, [0, -0.325, 0.006], [1.9, 1, 1]);
+    mesh(capsule(0.0085, 0.026), skin, elbow, [-side * 0.022, -0.282, 0.014], 1, [0.3, 0, side * 0.5]);
     const hand = new THREE.Object3D();
-    hand.position.set(0, -0.27, 0);
+    hand.position.set(0, -0.28, 0);
     elbow.add(hand);
     const leg = new THREE.Group();
-    leg.position.set(side * 0.085, 0, 0);
+    leg.position.set(side * 0.088, 0, 0);
     hips.add(leg);
-    mesh(capsule(0.07, 0.26), o.shorts ? skin : bottom, leg, [0, -0.2, 0]);
-    if (o.shorts) mesh(capsule(0.078, 0.12), bottom, leg, [0, -0.08, 0]);
+    if (o.shorts) mesh(BODY.shorts, bottom, leg, [0, 0, 0], [1, 1, 0.95]);
+    mesh(BODY.thigh, o.shorts ? skin : bottom, leg, [0, 0, 0], [1, 1, 0.95]);
     const knee = new THREE.Group();
     knee.position.y = -0.43;
     leg.add(knee);
-    mesh(capsule(0.052, 0.27), o.shorts ? skin : bottom, knee, [0, -0.19, 0]);
-    if (o.shorts) mesh(G.cyl, white, knee, [0, -0.37, 0], [0.05, 0.06, 0.05]);
-    mesh(capsule(0.048, 0.13), shoe, knee, [0, -0.425, 0.045], [1.15, 1, 0.8], [Math.PI / 2, 0, 0]);
-    mesh(capsule(0.048, 0.13), sole, knee, [0, -0.462, 0.048], [1.18, 1.04, 0.32], [Math.PI / 2, 0, 0]);   // a trainer's white sole
+    mesh(BODY.shin, o.shorts ? skin : bottom, knee, [0, 0, 0], [1, 1, 0.95]);
+    if (o.shorts) mesh(G.cyl, white, knee, [0, -0.375, 0], [0.036, 0.06, 0.036]);
+    mesh(capsule(0.044, 0.13), shoe, knee, [0, -0.425, 0.045], [1.1, 1, 0.82], [Math.PI / 2, 0, 0]);
+    mesh(capsule(0.046, 0.13), sole, knee, [0, -0.462, 0.048], [1.15, 1.04, 0.32], [Math.PI / 2, 0, 0]);   // a trainer's white sole
     for (const [part, big] of [[arm, false], [elbow, false], [leg, true], [knee, true]]) fuse(part, big);
     return { arm, elbow, hand, leg, knee };
   };
@@ -445,7 +476,7 @@ function beacon(i, emoji, height = 6.2) {
 // On the train: a City office worker. Suit trousers, a pale blue shirt, a brown quarter-zip gilet, black shoes.
 const HOST_LOOK = { top: 0x5c3820, sleeve: 0xb9cdea, gilet: true, bottom: 0x1e2438, skin: 0xd9a273, hair: 0x2a1d18, style: 0, shoes: 0x16110e };
 // On Saturday's run: the same man, in a brown running top so he is easy to spot.
-const HOST_RUN = { top: 0x8a5a34, bottom: 0x1f2340, skin: 0xd9a273, hair: 0x2a1d18, style: 0, shoes: 0xffffff, shorts: true };
+const HOST_RUN = { top: 0xc0262d, bottom: 0x1f2340, skin: 0xd9a273, hair: 0x2a1d18, style: 0, shoes: 0xffffff, shorts: true };
 const GUEST_LOOK = { top: 0xf97316, bottom: 0x3b3350, skin: 0xf2c9a5, hair: 0x8a5a2c, style: 0, shoes: 0x22d3ee };
 // the five on Saturday's run, who then go for coffee in the same kit
 const RUN_LOOKS = [
