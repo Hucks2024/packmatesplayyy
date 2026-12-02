@@ -9,7 +9,7 @@
    The people, places and pins are an illustration, not live data. */
 import * as THREE from './vendor/three.module.min.js';
 import { LAND } from './land.js';
-import { createMapUI } from './mapui.js?v=37';   // versioned with the page, so a cached old copy is never mixed in
+import { createMapUI } from './mapui.js?v=39';   // versioned with the page, so a cached old copy is never mixed in
 
 const root = document.documentElement;
 const story = document.querySelector('.story');
@@ -1229,7 +1229,7 @@ const MINE = v(4.6, 0, -3.2);
 pinSpots.sort((a, b) => a.p.z - b.p.z);            // far ones first, so nearer pins are drawn over them
 // The pin itself is the app's own: a flat picture that always faces the camera, standing on its point.
 // Like the app, each pin shows its meetup's activity: one set of pins per emoji.
-const PIN_EMOJI = ['🏃', '☕', '🏃☕️', '🚶', '⚽', '🧘', '🚶☕', '🎲', '🚴', '🏊', '🎾', '🍕', '🚴🍕', '🙋'];   // the last one is yours      // some are two things in a row, like the app
+const PIN_EMOJI = ['🏃', '☕', '🏃☕️', '🚶', '⚽', '🧘', '🚶☕', '🎲', '🚴', '🏊', '🎾', '🍕', '🚴🍕', '🧘'];   // the last one is yours: the yoga you post just before the zoom out      // some are two things in a row, like the app
 const pinCounts = PIN_EMOJI.map(() => 0);
 pinSpots.forEach((spot, i) => {
   spot.k = spot.mine ? PIN_EMOJI.length - 1 : spot.home ? PIN_EMOJI.indexOf('🏃☕️') : (i * 7) % (PIN_EMOJI.length - 1);
@@ -1593,14 +1593,16 @@ let runAngle = 0;
 let target = 0, pNow = 0, raf = 0, visible = true, lastPhone = -1, started = false, slow = 0, phoneDrawn = -1;
 const look = v(), side = v();
 // Every beat of the story gets the same amount of scroll: the hook, pick a pin, I'm in, turn up,
-// run & coffee, the walk, the kickabout, London. These are where each one starts on the story's clock (u).
-const BEATS = [0, 0.13, 0.29, 0.45, 0.62, 0.717, 0.805, 0.87, 1];
+// run & coffee, the walk, the kickabout, post your own pin, London. These are where each one starts on the
+// story's clock (u). The scroll itself is counted in beats (0 to 9); during the post beat the story's clock
+// stands still, just before the zoom out, and the post scene (js/mapui.js) plays on its own clock (w, 0 to 1).
+const BEATS = [0, 0.13, 0.29, 0.45, 0.62, 0.717, 0.805, 0.87, 0.87, 1];
+const POST_BEAT = 7;
 function readScroll() {
   const rect = story.getBoundingClientRect();
   const span = storyHeight - H;
   const sc = span > 0 ? clamp(-rect.top / span) : 0;
-  const k = Math.min(BEATS.length - 2, Math.floor(sc * (BEATS.length - 1)));
-  target = lerp(BEATS[k], BEATS[k + 1], sc * (BEATS.length - 1) - k);
+  target = sc * (BEATS.length - 1);
   visible = rect.bottom > 0 && rect.top < window.innerHeight;
   const past = rect.bottom <= barHeight + 6;
   if (past !== pastStage) { pastStage = past; root.classList.toggle('past-stage', past); }
@@ -1612,13 +1614,15 @@ function frame() {
   clock.update();
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.getElapsed();
   pNow += (target - pNow) * (1 - Math.exp(-dt * 8));
-  if (Math.abs(target - pNow) < 0.00005) pNow = target;
-  const u = pNow, q = storyQ(u), p = oldClock(q);
+  if (Math.abs(target - pNow) < 0.0004) pNow = target;
+  const bk = Math.min(BEATS.length - 2, Math.floor(pNow)), bf = pNow - bk;
+  const u = lerp(BEATS[bk], BEATS[bk + 1], bf), w = bk < POST_BEAT ? 0 : bk > POST_BEAT ? 1 : bf;
+  const q = storyQ(u), p = oldClock(q);
 
   // night in the park and the bedroom, turning to sunrise as the night goes by on the wall clock
   setMood(q < 0.33 ? q : q < 0.63 ? lerp(0.32, 0.33, smooth(0.455, 0.495, q)) : p);
   setWords(u, p);
-  mapui.update(u);
+  mapui.update(u, w);
   // while the map covers the screen there is nothing 3D to draw
   if (u < 0.53 && started) { raf = requestAnimationFrame(frame); return; }
 
@@ -1864,7 +1868,7 @@ const endScreen = document.querySelector('.front--end');
 // would otherwise override any scroll the page asks for); a mouse wheel or trackpad is caught the same way.
 {
   const html = document.documentElement;
-  let moved = 0, gesture = 0, anim = 0, animEnd = 0, touchY = null, touchX = null, decided = false, lastY = window.scrollY;
+  let holding = false, moved = 0, gesture = 0, anim = 0, animEnd = 0, touchY = null, touchX = null, decided = false, lastY = window.scrollY;
   const spots = () => {
     const y = window.scrollY;
     const start = Math.round(story.getBoundingClientRect().top + y - barHeight);
@@ -1897,19 +1901,21 @@ const endScreen = document.querySelector('.front--end');
     // (until the finger that made the swipe has lifted, and a moment after; a new touch ends it)
     const settle = (t1) => {
       let lifted = 0, fixed = t1;
+      holding = true;
       const hold = (now) => {
-        if (gesture !== myGesture) { html.style.scrollBehavior = ''; lastY = window.scrollY; return; }
+        if (gesture !== myGesture) { holding = false; html.style.scrollBehavior = ''; lastY = window.scrollY; return; }
         if (Math.abs(window.scrollY - to) > 1) { window.scrollTo(0, to); fixed = now; }   // a swipe's momentum still running
         if (touchY === null && !lifted) lifted = now;
-        if ((!lifted || now - Math.max(lifted, fixed) < 300) && now - t1 < 2500) { animEnd = Math.max(animEnd, now + 200); anim = requestAnimationFrame(hold); }
-        else { html.style.scrollBehavior = ''; lastY = window.scrollY; kick(); }
+        if ((!lifted || now - Math.max(lifted, fixed) < 300) && now - t1 < 1200) { animEnd = Math.max(animEnd, now + 200); anim = requestAnimationFrame(hold); }
+        else { holding = false; animEnd = 0; html.style.scrollBehavior = ''; lastY = window.scrollY; kick(); }
       };
       anim = requestAnimationFrame(hold);
     };
     anim = requestAnimationFrame(step);
   }
   window.addEventListener('touchstart', (e) => {
-    if (!busy()) gesture++;
+    gesture++;                                     // a new touch ends any hold: you're in control again
+    if (holding) { cancelAnimationFrame(anim); holding = false; animEnd = 0; html.style.scrollBehavior = ''; lastY = window.scrollY; }
     touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; decided = false; moved = 0;
   }, { passive: true });
   window.addEventListener('touchmove', (e) => {

@@ -123,6 +123,79 @@ export function createMapUI(stage) {
   badge.innerHTML = ['🏃☕️', '🚶', '⚽'].map((e) => `<span class="mapui__swap">${pinSVG('mapui__badge-pin', e)}</span>`).join('');
   stage.insertBefore(badge, stage.querySelector('.caps'));
 
+  // Post your own: just before the zoom out, a Post card is filled in by a thumb (what, when, where, Post)
+  // and the new pin drops onto the map. It plays on its own clock, w (0 to 1), while the story stands still.
+  const post = document.createElement('div');
+  post.className = 'post';
+  post.setAttribute('aria-hidden', 'true');
+  post.innerHTML = `
+    <div class="post__head">
+      <p class="cap__step"><b>＋</b>Your turn</p>
+      <h2>Post your own.</h2>
+      <p>What, when, where. Done.</p>
+    </div>
+    <div class="post__stage">
+      <div class="post__card">
+        <p class="post__title">Post a meetup</p>
+        <p class="post__label">What?</p>
+        <div class="post__chips">${['🏃', '☕', '🚶', '⚽', '🧘', '🎲'].map((e) => `<span class="post__chip">${e}</span>`).join('')}</div>
+        <p class="post__label">When?</p>
+        <div class="post__field"><span class="post__text"></span><i class="post__caret"></i></div>
+        <p class="post__label">Where?</p>
+        <div class="post__field"><span class="post__text"></span><i class="post__caret"></i></div>
+        <div class="post__btn"><span class="post__btn-a">Post</span><span class="post__btn-b">Posted ✓</span></div>
+        <svg class="post__thumb" viewBox="0 0 120 240" aria-hidden="true">
+          <rect x="18" y="8" width="84" height="260" rx="42" fill="#e9b893"/>
+          <rect x="34" y="20" width="52" height="56" rx="24" fill="#f7dccb"/>
+          <path d="M30 120c20 8 40 8 60 0" stroke="#d39d78" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="post__drop"><span class="post__ring"></span>${pinSVG('post__pin', '🧘')}<p>Your pin is on the map.</p></div>
+    </div>`;
+  stage.insertBefore(post, stage.querySelector('.caps'));
+  const postCard = post.querySelector('.post__card');
+  const chips = [...post.querySelectorAll('.post__chip')];
+  const fields = [...post.querySelectorAll('.post__field')];
+  const texts = [...post.querySelectorAll('.post__text')];
+  const postBtn = post.querySelector('.post__btn');
+  const thumb2 = post.querySelector('.post__thumb');
+  const drop = post.querySelector('.post__drop');
+  const WHEN = 'Sunday · 10:00', WHERE = 'The Park';
+  function updatePost(w) {
+    const show = smooth(0, 0.06, w) * (1 - smooth(0.94, 1, w));
+    set(post, 'po', 'opacity', show.toFixed(3));
+    toggle(post, 'poff', 'is-off', show <= 0.001);
+    if (show <= 0.001) return;
+    // the card comes up, is filled in, and goes as the pin drops
+    const away = smooth(0.78, 0.84, w);
+    set(postCard, 'pc', 'transform', `translateY(${((1 - smooth(0.02, 0.1, w)) * 40).toFixed(1)}px) scale(${(1 - 0.35 * away).toFixed(3)})`);
+    set(postCard, 'pco', 'opacity', (1 - away).toFixed(3));
+    // what: 🧘 is tapped
+    chips.forEach((c, i) => toggle(c, `pch${i}`, 'is-on', i === 4 && w > 0.2));
+    // when and where are typed in, then Post is tapped
+    const typed = (s, a, b) => s.slice(0, Math.round(s.length * clamp((w - a) / (b - a))));
+    const t1 = typed(WHEN, 0.3, 0.44), t2 = typed(WHERE, 0.5, 0.62);
+    if (last.t1 !== t1) { last.t1 = t1; texts[0].textContent = t1; }
+    if (last.t2 !== t2) { last.t2 = t2; texts[1].textContent = t2; }
+    toggle(fields[0], 'pf0', 'is-active', w > 0.28 && w < 0.48);
+    toggle(fields[1], 'pf1', 'is-active', w > 0.48 && w < 0.66);
+    const press = Math.sin(clamp((w - 0.69) / 0.04) * Math.PI);
+    set(postBtn, 'pb', 'transform', `scale(${(1 - 0.05 * press).toFixed(3)})`);
+    toggle(postBtn, 'pbd', 'is-done', w > 0.71);
+    // the thumb goes to each thing it taps
+    const at = w < 0.27 ? chips[4] : w < 0.48 ? fields[0] : w < 0.66 ? fields[1] : postBtn;
+    const tap = w < 0.27 ? Math.sin(clamp((w - 0.17) / 0.05) * Math.PI) : w > 0.66 ? press : 0;
+    const tIn = smooth(0.08, 0.14, w) * (1 - smooth(0.74, 0.79, w));
+    const x = at.offsetLeft + at.offsetWidth * (at === chips[4] ? 0.5 : 0.62), y = at.offsetTop + at.offsetHeight * 0.4;
+    set(thumb2, 'tl', 'transform', `translate(${(x - 18).toFixed(0)}px, ${(y + 24 * (1 - tIn) + 8 * tap).toFixed(0)}px) rotate(-18deg) scale(${(1 - 0.06 * tap).toFixed(3)})`);
+    set(thumb2, 'to', 'opacity', tIn.toFixed(3));
+    // the pin drops in where the card was
+    const fall = smooth(0.8, 0.88, w);
+    set(drop, 'do', 'opacity', smooth(0.79, 0.82, w).toFixed(3));
+    set(drop, 'dt', '--fall', (1 - backOut(fall)).toFixed(3));
+    toggle(drop, 'dl', 'is-landed', w > 0.88);
+  }
+
   const plane = el.querySelector('.mapui__plane');
   const night = el.querySelector('.mapui__night');
   const clock = el.querySelector('.mapui__clock');
@@ -187,12 +260,13 @@ export function createMapUI(stage) {
     last = {};
   }
 
-  function update(u) {
+  function update(u, w = 0) {
+    updatePost(w);
     const cover = 1 - smooth(0.535, 0.575, u);
     set(el, 'o', 'opacity', cover.toFixed(3));
     toggle(el, 'off', 'is-off', cover <= 0.001);
     // scene 5's badge lives in this layer too, over the 3D scenes
-    const b = smooth(0.625, 0.645, u) * (1 - smooth(0.86, 0.88, u));
+    const b = smooth(0.625, 0.645, u) * (1 - smooth(0.85, 0.868, u));
     set(badge, 'b', 'opacity', b.toFixed(3));
     set(badge, 'bs', 'transform', `translateX(-50%) scale(${(0.6 + 0.4 * backOut(clamp((u - 0.625) / 0.03))).toFixed(3)})`);
     const which = u < 0.717 ? 0 : u < 0.805 ? 1 : 2;     // café, the walk, the kickabout
