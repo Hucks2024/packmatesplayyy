@@ -486,3 +486,10 @@ body {
 .tour .front__form { width: 100%; }
 @media (min-width: 761px) { .tour .cap--top { top: auto; } }
 .front__scroll--up span::after { animation-direction: reverse; }    /* the same screen at the end: the hint points back up */
+
+/* The first and last screens carry their own colour, the violet of the first screen. (The page's gradient
+   can't be relied on: on iPhone it stretches over the whole long page, so the end came out pink.) */
+html { background: #6d28d9; }
+body { background: #6d28d9; }
+.front { background: transparent; }       /* the page is the same violet all the way down */
+.story:not(.tour .story) { background: var(--brand); }

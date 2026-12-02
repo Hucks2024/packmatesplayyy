@@ -9,7 +9,7 @@
    The people, places and pins are an illustration, not live data. */
 import * as THREE from './vendor/three.module.min.js';
 import { LAND } from './land.js';
-import { createMapUI } from './mapui.js?v=35';   // versioned with the page, so a cached old copy is never mixed in
+import { createMapUI } from './mapui.js?v=37';   // versioned with the page, so a cached old copy is never mixed in
 
 const root = document.documentElement;
 const story = document.querySelector('.story');
@@ -1864,7 +1864,7 @@ const endScreen = document.querySelector('.front--end');
 // would otherwise override any scroll the page asks for); a mouse wheel or trackpad is caught the same way.
 {
   const html = document.documentElement;
-  let gesture = 0, anim = 0, animEnd = 0, touchY = null, touchX = null, decided = false, lastY = window.scrollY;
+  let moved = 0, gesture = 0, anim = 0, animEnd = 0, touchY = null, touchX = null, decided = false, lastY = window.scrollY;
   const spots = () => {
     const y = window.scrollY;
     const start = Math.round(story.getBoundingClientRect().top + y - barHeight);
@@ -1896,12 +1896,12 @@ const endScreen = document.querySelector('.front--end');
     // for a moment after landing, hold the spot: any of the swipe that still comes through can't carry it on
     // (until the finger that made the swipe has lifted, and a moment after; a new touch ends it)
     const settle = (t1) => {
-      let lifted = 0;
+      let lifted = 0, fixed = t1;
       const hold = (now) => {
         if (gesture !== myGesture) { html.style.scrollBehavior = ''; lastY = window.scrollY; return; }
-        if (Math.abs(window.scrollY - to) > 1) window.scrollTo(0, to);
+        if (Math.abs(window.scrollY - to) > 1) { window.scrollTo(0, to); fixed = now; }   // a swipe's momentum still running
         if (touchY === null && !lifted) lifted = now;
-        if ((!lifted || now - lifted < 300) && now - t1 < 2500) { animEnd = Math.max(animEnd, now + 200); anim = requestAnimationFrame(hold); }
+        if ((!lifted || now - Math.max(lifted, fixed) < 300) && now - t1 < 2500) { animEnd = Math.max(animEnd, now + 200); anim = requestAnimationFrame(hold); }
         else { html.style.scrollBehavior = ''; lastY = window.scrollY; kick(); }
       };
       anim = requestAnimationFrame(hold);
@@ -1910,12 +1910,14 @@ const endScreen = document.querySelector('.front--end');
   }
   window.addEventListener('touchstart', (e) => {
     if (!busy()) gesture++;
-    touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; decided = false;
+    touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; decided = false; moved = 0;
   }, { passive: true });
   window.addEventListener('touchmove', (e) => {
     if (busy()) { if (e.cancelable) e.preventDefault(); return; }
-    if (decided || touchY === null) return;
+    if (touchY === null) return;
+    if (decided) { moved = e.touches[0].clientY - touchY; return; }
     const dy = e.touches[0].clientY - touchY, dx = e.touches[0].clientX - touchX;
+    moved = dy;
     if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return;
     decided = true;                                    // only the start of a swipe is looked at
     if (dy >= 0 || Math.abs(dx) > Math.abs(dy)) return; // up the page, or sideways: leave it alone
@@ -1924,9 +1926,17 @@ const endScreen = document.querySelector('.front--end');
     e.preventDefault();
     glide(to);
   }, { passive: false });
-  window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+  // a swipe that stopped part-way between the first screen and the tour, or between the London ending
+  // and the last screen, finishes the jump when the finger lifts
+  window.addEventListener('touchend', () => {
+    touchY = null;
+    if (busy() || moved > -10) return;
+    const { y, start, finished, endTop } = spots();
+    if (y > 6 && y < start - 24) glide(start);
+    else if (endScreen && y > finished + 6 && y < endTop - 24) glide(endTop);
+  }, { passive: true });
   window.addEventListener('wheel', (e) => {
-    if (busy()) { e.preventDefault(); return; }
+    if (busy()) { e.preventDefault(); animEnd = Math.max(animEnd, performance.now() + 220); return; }   // a trackpad's flick runs on: let it die away
     if (e.deltaY <= 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const to = jumpFrom();
     if (to === null) return;
