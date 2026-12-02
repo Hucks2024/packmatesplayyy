@@ -9,7 +9,7 @@
    The people, places and pins are an illustration, not live data. */
 import * as THREE from './vendor/three.module.min.js';
 import { LAND } from './land.js';
-import { createMapUI } from './mapui.js?v=34';   // versioned with the page, so a cached old copy is never mixed in
+import { createMapUI } from './mapui.js?v=35';   // versioned with the page, so a cached old copy is never mixed in
 
 const root = document.documentElement;
 const story = document.querySelector('.story');
@@ -1859,27 +1859,87 @@ if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
 else window.addEventListener('resize', resize);
 window.addEventListener('scroll', kick, { passive: true });
 const endScreen = document.querySelector('.front--end');
-// From the top of the page, the first scroll down glides straight to the start of the tour,
-// so the animation comes up quickly instead of after a whole screen of scrolling.
+// One swipe from the first screen jumps straight to the start of the tour, and one swipe after the
+// London ending jumps back to the same first screen. On a phone the swipe itself is caught (its momentum
+// would otherwise override any scroll the page asks for); a mouse wheel or trackpad is caught the same way.
 {
-  let lastY = window.scrollY, gliding = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY, down = y > lastY;
-    lastY = y;
-    if (performance.now() < gliding) return;
+  const html = document.documentElement;
+  let gesture = 0, anim = 0, animEnd = 0, touchY = null, touchX = null, decided = false, lastY = window.scrollY;
+  const spots = () => {
+    const y = window.scrollY;
     const start = Math.round(story.getBoundingClientRect().top + y - barHeight);
-    if (down && y > 6 && y < start - 30) {
-      gliding = performance.now() + 900;
-      window.scrollTo({ top: start, behavior: 'smooth' });
-      return;
-    }
-    // and once the tour has finished, the next scroll down glides to the same first screen again
     const finished = start + storyHeight - H;
-    const endTop = endScreen ? Math.round(endScreen.getBoundingClientRect().top + y - barHeight) : 0;
-    if (endScreen && down && y > finished + 6 && y < endTop - 30) {
-      gliding = performance.now() + 900;
-      window.scrollTo({ top: endTop, behavior: 'smooth' });
-    }
+    const endTop = endScreen ? Math.round(endScreen.getBoundingClientRect().top + y - barHeight) : Infinity;
+    return { y, start, finished, endTop };
+  };
+  // where a scroll down from here should jump to, or null to scroll as normal
+  const jumpFrom = () => {
+    const { y, start, finished, endTop } = spots();
+    if (y < start - 24) return start;
+    if (endScreen && y >= finished - 4 && y < endTop - 24) return endTop;
+    return null;
+  };
+  const busy = () => performance.now() < animEnd;
+  function glide(to) {
+    cancelAnimationFrame(anim);
+    const myGesture = gesture;
+    const from = window.scrollY, dist = to - from, ms = Math.min(900, 380 + Math.abs(dist) * 0.45);
+    const t0 = performance.now();
+    animEnd = t0 + ms + 350;
+    html.style.scrollBehavior = 'auto';
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, Math.round(from + dist * e));
+      if (k < 1) anim = requestAnimationFrame(step);
+      else settle(now);
+    };
+    // for a moment after landing, hold the spot: any of the swipe that still comes through can't carry it on
+    // (until the finger that made the swipe has lifted, and a moment after; a new touch ends it)
+    const settle = (t1) => {
+      let lifted = 0;
+      const hold = (now) => {
+        if (gesture !== myGesture) { html.style.scrollBehavior = ''; lastY = window.scrollY; return; }
+        if (Math.abs(window.scrollY - to) > 1) window.scrollTo(0, to);
+        if (touchY === null && !lifted) lifted = now;
+        if ((!lifted || now - lifted < 300) && now - t1 < 2500) { animEnd = Math.max(animEnd, now + 200); anim = requestAnimationFrame(hold); }
+        else { html.style.scrollBehavior = ''; lastY = window.scrollY; kick(); }
+      };
+      anim = requestAnimationFrame(hold);
+    };
+    anim = requestAnimationFrame(step);
+  }
+  window.addEventListener('touchstart', (e) => {
+    if (!busy()) gesture++;
+    touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; decided = false;
+  }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (busy()) { if (e.cancelable) e.preventDefault(); return; }
+    if (decided || touchY === null) return;
+    const dy = e.touches[0].clientY - touchY, dx = e.touches[0].clientX - touchX;
+    if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return;
+    decided = true;                                    // only the start of a swipe is looked at
+    if (dy >= 0 || Math.abs(dx) > Math.abs(dy)) return; // up the page, or sideways: leave it alone
+    const to = jumpFrom();
+    if (to === null || !e.cancelable) return;
+    e.preventDefault();
+    glide(to);
+  }, { passive: false });
+  window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+  window.addEventListener('wheel', (e) => {
+    if (busy()) { e.preventDefault(); return; }
+    if (e.deltaY <= 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const to = jumpFrom();
+    if (to === null) return;
+    e.preventDefault();
+    glide(to);
+  }, { passive: false });
+  // the keyboard or the scroll bar: once the page has moved down a little, carry on to the same place
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, down = y > lastY + 2;
+    lastY = y;
+    if (busy() || touchY !== null || !down) return;
+    const to = jumpFrom();
+    if (to !== null && y > 6) glide(to);
   }, { passive: true });
 }
 window.addEventListener('resize', kick);
