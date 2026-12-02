@@ -9,7 +9,7 @@
    The people, places and pins are an illustration, not live data. */
 import * as THREE from './vendor/three.module.min.js';
 import { LAND } from './land.js';
-import { createMapUI } from './mapui.js?v=39';   // versioned with the page, so a cached old copy is never mixed in
+import { createMapUI } from './mapui.js?v=40';   // versioned with the page, so a cached old copy is never mixed in
 
 const root = document.documentElement;
 const story = document.querySelector('.story');
@@ -1229,7 +1229,7 @@ const MINE = v(4.6, 0, -3.2);
 pinSpots.sort((a, b) => a.p.z - b.p.z);            // far ones first, so nearer pins are drawn over them
 // The pin itself is the app's own: a flat picture that always faces the camera, standing on its point.
 // Like the app, each pin shows its meetup's activity: one set of pins per emoji.
-const PIN_EMOJI = ['🏃', '☕', '🏃☕️', '🚶', '⚽', '🧘', '🚶☕', '🎲', '🚴', '🏊', '🎾', '🍕', '🚴🍕', '🧘'];   // the last one is yours: the yoga you post just before the zoom out      // some are two things in a row, like the app
+const PIN_EMOJI = ['🏃', '☕', '🏃☕️', '🚶', '⚽', '🧘', '🚶☕', '🎲', '🚴', '🏊', '🎾', '🍕', '🚴🍕', '🙋'];   // the last one is yours      // some are two things in a row, like the app
 const pinCounts = PIN_EMOJI.map(() => 0);
 pinSpots.forEach((spot, i) => {
   spot.k = spot.mine ? PIN_EMOJI.length - 1 : spot.home ? PIN_EMOJI.indexOf('🏃☕️') : (i * 7) % (PIN_EMOJI.length - 1);
@@ -1592,12 +1592,12 @@ const oldClock = (q) => (q < 0.33 ? q : q < 0.64 ? Math.min(0.34, q) : q - 0.3);
 let runAngle = 0;
 let target = 0, pNow = 0, raf = 0, visible = true, lastPhone = -1, started = false, slow = 0, phoneDrawn = -1;
 const look = v(), side = v();
-// Every beat of the story gets the same amount of scroll: the hook, pick a pin, I'm in, turn up,
-// run & coffee, the walk, the kickabout, post your own pin, London. These are where each one starts on the
-// story's clock (u). The scroll itself is counted in beats (0 to 9); during the post beat the story's clock
-// stands still, just before the zoom out, and the post scene (js/mapui.js) plays on its own clock (w, 0 to 1).
-const BEATS = [0, 0.13, 0.29, 0.45, 0.62, 0.717, 0.805, 0.87, 0.87, 1];
-const POST_BEAT = 7;
+// Every beat of the story gets the same amount of scroll: posting the meetup on the phone, the map, pick a
+// pin, I'm in, turn up, run & coffee, the walk, the kickabout, London. These are where each one starts on
+// the story's clock (u). The scroll itself is counted in beats (0 to 9); during the first beat the story's
+// clock stands still while the post scene (js/mapui.js) plays on its own clock (w, 0 to 1).
+const BEATS = [0, 0, 0.13, 0.29, 0.45, 0.62, 0.717, 0.805, 0.87, 1];
+const POST_BEAT = 0;
 function readScroll() {
   const rect = story.getBoundingClientRect();
   const span = storyHeight - H;

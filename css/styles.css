@@ -558,3 +558,4 @@ body { background: #6d28d9; }
   .post__head .cap__step { margin-bottom: 6px; }
   .tour .post { gap: 14px; }
 }
+.post__chip--two { font-size: 1.05rem; letter-spacing: -.12em; }
