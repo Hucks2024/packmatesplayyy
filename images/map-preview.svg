@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="260 300 1080 960" width="1080" height="960">
+    <rect width="1600" height="1600" fill="#eceaf8"/>
+    <g fill="#dedbf2"><rect x="388.91335469903424" y="42.540413367096335" width="130.17819467466325" height="102.14942126488313" rx="14"/><rect x="550.5985074024647" y="43.73375960625708" width="121.67493673972785" height="113.25723262922838" rx="14"/><rect x="727.0366303413175" y="47.38014778820798" width="121.11793109215796" height="106.79950448824093" rx="14"/><rect x="898.6113027157262" y="42.03455804847181" width="125.31723828054965" height="103.58752139052376" rx="14"/><rect x="1065.3012844058685" y="45.79653824213892" width="137.40592864807695" height="108.45215693954378" rx="14"/><rect x="1409.0700161200948" y="47.63726899866015" width="137.94179619755596" height="106.15603031637147" rx="14"/><rect x="1578.3722934895195" y="45.670847413130105" width="128.80999096669257" height="112.70684797456488" rx="14"/><rect x="48.194347843527794" y="198.82769543444738" width="130.43365130200982" height="108.25896916305646" rx="14"/><rect x="213.15766810206696" y="194.84173813369125" width="138.85440452490002" height="111.5937256636098" rx="14"/><rect x="380.42704282561317" y="192.33155778842047" width="134.22241139225662" height="113.18217471474782" rx="14"/><rect x="895.3064196929336" y="190.79533843090758" width="127.14809405617416" height="102.13340691803023" rx="14"/><rect x="1066.2330499617383" y="193.45754171023145" width="139.34947365894914" height="116.01079606916755" rx="14"/><rect x="1230.1526994421147" y="198.63289882661775" width="127.50358083285391" height="106.06188415549695" rx="14"/><rect x="1407.5439561647363" y="191.52298420434818" width="129.00133890099823" height="111.34849919751287" rx="14"/><rect x="216.60138889448717" y="346.2766749598086" width="126.806052736938" height="101.23605027189478" rx="14"/><rect x="389.4626280432567" y="346.884959472809" width="128.3690969320014" height="108.72743894904852" rx="14"/><rect x="555.3169554658234" y="343.55584856821224" width="130.26939543895423" height="106.74039402464405" rx="14"/><rect x="721.3517041737214" y="344.7967415000312" width="135.8142477972433" height="106.30236062640324" rx="14"/><rect x="890.7683885958977" y="345.12748426990584" width="126.92577258683741" height="107.75062605598941" rx="14"/><rect x="1064.0547119244002" y="348.20626489585266" width="135.04920333623886" height="112.06223336514086" rx="14"/><rect x="1236.6605166555382" y="343.1036814372055" width="127.3129828972742" height="113.47605532081798" rx="14"/><rect x="1402.8638968477026" y="342.1645997208543" width="121.64729471318424" height="107.07848411984742" rx="14"/><rect x="47.17452021082863" y="498.1989346444607" width="139.57111436873674" height="114.85191058693454" rx="14"/><rect x="217.17320301337168" y="491.5230792062357" width="124.52630278188735" height="104.9831202882342" rx="14"/><rect x="550.4495790880173" y="499.5673011918552" width="136.41678983345628" height="100.26980164879933" rx="14"/><rect x="897.4926426075399" y="497.5256166863255" width="121.62471009418368" height="108.40771651221439" rx="14"/><rect x="1061.4013369427994" y="494.2213797313161" width="134.05299754347652" height="101.92086360044777" rx="14"/><rect x="1402.6016130764037" y="497.9751662653871" width="132.82974822912365" height="107.96335004549474" rx="14"/><rect x="41.54368290677667" y="642.9819890204817" width="124.1658011963591" height="107.84295403538272" rx="14"/><rect x="213.92579298932105" y="647.9204934695736" width="132.84486388321966" height="107.39337574318051" rx="14"/><rect x="383.57164178974926" y="640.5887046153657" width="130.4859986761585" height="114.5552599336952" rx="14"/><rect x="553.2040354749188" y="643.4972677822225" width="137.41086831316352" height="106.50735854217783" rx="14"/><rect x="725.4695327277295" y="646.2297452054918" width="138.41625549830496" height="102.39821257954463" rx="14"/><rect x="1061.5533866686746" y="641.8104613083415" width="137.22170090302825" height="105.02799694333225" rx="14"/><rect x="1232.2388750058599" y="649.4497043988667" width="120.09434777311981" height="116.80540818860754" rx="14"/><rect x="1406.7180929565802" y="644.6946141659282" width="120.98366396967322" height="114.2751183398068" rx="14"/><rect x="1576.8692290922627" y="644.7058218717575" width="121.86546182725579" height="106.21137827355415" rx="14"/><rect x="47.43425426539034" y="790.2215696196072" width="138.49675176665187" height="113.90478883404285" rx="14"/><rect x="214.7518529323861" y="790.3786141052842" width="120.85958732292056" height="105.76058689784259" rx="14"/><rect x="387.84675643546507" y="797.9126051301137" width="125.98734639119357" height="116.36068295128644" rx="14"/><rect x="553.6868259869516" y="799.8124741832726" width="121.88525171484798" height="107.36814535129815" rx="14"/><rect x="723.4585139178671" y="793.6883472511545" width="138.49372506607324" height="105.53331696195528" rx="14"/><rect x="895.5057632946409" y="791.1077765095979" width="125.23177041206509" height="107.8541303309612" rx="14"/><rect x="1067.1044689742848" y="799.4572827918455" width="126.79717254824936" height="102.3764458540827" rx="14"/><rect x="1238.2973664649762" y="798.0677017616108" width="121.40159011818469" height="106.8809669855982" rx="14"/><rect x="1405.3025733819231" y="791.6983423382044" width="138.94061614759266" height="115.04440425802022" rx="14"/><rect x="1579.076433503069" y="793.6284909606911" width="132.11134953424335" height="100.23554028011858" rx="14"/><rect x="42.35485301120207" y="949.8259324976243" width="135.8495178911835" height="112.68041267152876" rx="14"/><rect x="219.94918771786615" y="942.7391725149937" width="136.289866049774" height="113.94639254873618" rx="14"/><rect x="550.718948522117" y="944.4780483772047" width="131.29727358464152" height="103.43727872241288" rx="14"/><rect x="724.3095999001525" y="947.7182623324916" width="130.66490600816905" height="116.0336981988512" rx="14"/><rect x="892.0811104122549" y="949.532966548577" width="138.49965216126293" height="108.61662994604558" rx="14"/><rect x="1065.2447900432162" y="940.1110535277985" width="131.31370008457452" height="115.5107589000836" rx="14"/><rect x="1239.604973043315" y="949.5230724429712" width="121.88267599325627" height="109.26029520016164" rx="14"/><rect x="1400.3832766925916" y="945.2910677576438" width="122.08738181274384" height="111.55485682142898" rx="14"/><rect x="1574.7790176561102" y="944.4513174588792" width="132.89750508964062" height="102.19707672623917" rx="14"/><rect x="46.31212672451511" y="1097.059164044913" width="124.94164828211069" height="104.59943704865873" rx="14"/><rect x="217.09393934346735" y="1093.6880414746702" width="136.56668698880821" height="106.77577815763652" rx="14"/><rect x="386.80424482095987" y="1093.866012133658" width="127.86042515654117" height="112.28874698095024" rx="14"/><rect x="552.9222247959115" y="1094.7299084323458" width="128.52317749988288" height="103.42210099007934" rx="14"/><rect x="729.1059796093032" y="1098.7057756679133" width="129.75364833604544" height="117.0363716268912" rx="14"/><rect x="892.6572920382023" y="1092.2913947608322" width="123.4376007411629" height="100.0843551424332" rx="14"/><rect x="1068.9981717709452" y="1093.3508030720986" width="126.37915881350636" height="112.980293831788" rx="14"/><rect x="1237.3890211759135" y="1099.4283855473623" width="137.70443237386644" height="107.3834303887561" rx="14"/><rect x="1408.4250481566414" y="1098.39860543143" width="121.89128381200135" height="116.86826694291085" rx="14"/><rect x="1571.301832436584" y="1095.6681134784594" width="124.25259582232684" height="117.78174685873091" rx="14"/><rect x="40.50727298017591" y="1249.1643519233912" width="136.63160058204085" height="103.88932225387543" rx="14"/><rect x="210.62959217000753" y="1245.3719052183442" width="139.05451642349362" height="114.00407551135868" rx="14"/><rect x="389.96802802896127" y="1241.6729364101775" width="131.49197889957577" height="107.14826567238197" rx="14"/><rect x="553.8330174703151" y="1248.3886770205572" width="130.38898719474673" height="106.31925790617242" rx="14"/><rect x="726.7301476467401" y="1245.1726836920716" width="121.63005748298019" height="110.43566619697958" rx="14"/><rect x="898.1732384604402" y="1249.1653795330785" width="126.07312746811658" height="101.8537557660602" rx="14"/><rect x="1408.056547169108" y="1245.8627438964322" width="123.16797782666981" height="110.19958368316293" rx="14"/><rect x="1571.8853585445322" y="1242.5645473226905" width="127.61388044804335" height="116.24603582033888" rx="14"/><rect x="49.05268093571067" y="1398.5501024127007" width="128.31388014368713" height="104.57480418169871" rx="14"/><rect x="213.74153203796595" y="1390.171010561753" width="131.7746940581128" height="109.59527203021571" rx="14"/><rect x="380.0705605861731" y="1393.372403208632" width="139.9096341151744" height="110.26807987084612" rx="14"/><rect x="550.0611536786892" y="1399.2199681093916" width="125.98303142003715" height="117.24041059426963" rx="14"/><rect x="728.5900650755502" y="1394.1051947302185" width="131.43937740009278" height="101.27994867926463" rx="14"/><rect x="895.7959775952622" y="1392.574339255225" width="125.60531211551279" height="107.90547781949863" rx="14"/><rect x="1061.0739669459872" y="1391.9749131985009" width="132.90424551349133" height="107.32859578542411" rx="14"/><rect x="1237.0936656510457" y="1398.877092259936" width="121.18716903962195" height="102.91864893725142" rx="14"/><rect x="1402.9828483681194" y="1395.6065913825296" width="134.11223493050784" height="109.24158064415678" rx="14"/><rect x="1576.9507946050726" y="1390.948816165328" width="121.67600717395544" height="108.42703321995214" rx="14"/><rect x="40.990327945910394" y="1544.1251939581707" width="121.42804073169827" height="102.54375007050112" rx="14"/><rect x="218.2107052905485" y="1543.7240829109214" width="136.7759684054181" height="112.67073811544105" rx="14"/><rect x="385.5421389080584" y="1542.4081340106204" width="133.58818319626153" height="107.80230460036546" rx="14"/><rect x="556.20153270429" y="1545.9646608890034" width="123.31518850289285" height="116.46600561309606" rx="14"/><rect x="729.9586251727305" y="1542.054797031451" width="129.14572454057634" height="109.13969939062372" rx="14"/><rect x="891.1149449460208" y="1549.0594974160194" width="138.26398838777095" height="107.95885941153392" rx="14"/><rect x="1066.7634485592134" y="1547.6349419681355" width="134.96391210705042" height="113.22408977523446" rx="14"/><rect x="1230.146978921257" y="1549.6349355974235" width="138.39076595846564" height="113.00313508789986" rx="14"/><rect x="1407.2907218174078" y="1540.0760066113435" width="121.5429370990023" height="113.13553053839132" rx="14"/><rect x="1575.8881493355148" y="1541.5948378969915" width="127.61786273214966" height="108.20216313609853" rx="14"/></g>
+    <path d="M-20 1040C240 960 420 1130 700 1080S1180 930 1620 1010V1110C1180 1030 980 1190 700 1180S240 1060-20 1140Z" fill="#bcd9f7"/>
+    <g stroke="#fff" stroke-linecap="round" fill="none">
+      <g stroke-width="34"><path d="M-20 590H1620"/><path d="M560-20V1620"/><path d="M-20 300L1620 380"/><path d="M1120-20L1180 1620"/></g>
+      <g stroke-width="16"><path d="M-20 860H1620"/><path d="M300-20V1620"/><path d="M-20 1340H1620"/><path d="M850-20V560"/><path d="M1400-20V1620"/></g>
+    </g>
+    <rect x="610" y="620" width="400" height="290" rx="70" fill="#c6e6c9"/>
+    <path d="M650 840C760 700 880 820 980 700" stroke="#e6d3c1" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <g fill="#9fd0a4"><circle cx="855.3" cy="650.4" r="9.3"/><circle cx="650.7" cy="717.8" r="11.9"/><circle cx="859.9" cy="667.0" r="9.0"/><circle cx="681.0" cy="790.0" r="12.1"/><circle cx="769.7" cy="756.8" r="11.3"/><circle cx="642.4" cy="787.7" r="12.1"/><circle cx="862.8" cy="761.9" r="7.0"/><circle cx="757.7" cy="734.5" r="9.7"/><circle cx="867.6" cy="796.0" r="13.2"/><circle cx="954.9" cy="743.3" r="9.3"/><circle cx="872.2" cy="765.5" r="9.8"/><circle cx="662.1" cy="701.5" r="12.8"/><circle cx="891.8" cy="827.0" r="10.1"/><circle cx="805.1" cy="701.0" r="7.5"/><circle cx="665.4" cy="730.5" r="13.8"/><circle cx="865.7" cy="782.9" r="8.5"/><circle cx="845.5" cy="843.1" r="8.8"/><circle cx="692.3" cy="817.9" r="11.1"/><circle cx="695.3" cy="833.4" r="13.4"/><circle cx="689.4" cy="746.3" r="10.6"/><circle cx="862.2" cy="656.0" r="8.5"/><circle cx="718.7" cy="828.0" r="14.0"/><circle cx="858.5" cy="847.4" r="12.0"/><circle cx="791.2" cy="840.8" r="13.9"/><circle cx="668.0" cy="732.8" r="9.4"/><circle cx="781.0" cy="824.7" r="12.4"/><circle cx="832.7" cy="841.8" r="13.8"/><circle cx="651.7" cy="715.9" r="13.3"/><circle cx="732.2" cy="862.2" r="8.1"/><circle cx="879.4" cy="756.8" r="9.0"/><circle cx="730.4" cy="706.5" r="8.1"/><circle cx="826.3" cy="669.5" r="10.6"/><circle cx="663.8" cy="759.7" r="13.5"/><circle cx="837.4" cy="755.7" r="13.7"/><circle cx="839.1" cy="662.3" r="7.2"/><circle cx="812.8" cy="818.1" r="13.6"/><circle cx="956.8" cy="750.7" r="9.9"/><circle cx="734.3" cy="699.6" r="13.8"/><circle cx="767.1" cy="755.2" r="7.6"/><circle cx="848.4" cy="839.9" r="11.8"/><circle cx="881.2" cy="693.7" r="7.6"/><circle cx="867.3" cy="703.9" r="13.9"/><circle cx="920.5" cy="824.1" r="9.6"/><circle cx="699.8" cy="772.6" r="12.2"/><circle cx="686.8" cy="758.3" r="13.9"/><circle cx="757.1" cy="786.9" r="10.8"/><circle cx="792.9" cy="796.9" r="14.0"/><circle cx="724.3" cy="776.7" r="13.3"/><circle cx="710.4" cy="835.5" r="8.0"/><circle cx="835.3" cy="667.1" r="9.2"/><circle cx="835.1" cy="778.5" r="8.8"/><circle cx="853.4" cy="767.6" r="12.9"/><circle cx="726.3" cy="764.8" r="8.1"/><circle cx="730.5" cy="688.3" r="8.2"/><circle cx="855.7" cy="734.9" r="13.7"/><circle cx="830.0" cy="845.0" r="12.6"/><circle cx="892.5" cy="814.6" r="12.3"/><circle cx="790.3" cy="876.6" r="10.9"/><circle cx="644.5" cy="776.7" r="8.8"/><circle cx="842.6" cy="683.8" r="9.2"/></g>
+    <rect x="80" y="1180" width="180" height="130" rx="40" fill="#c6e6c9"/>
+    <rect x="1230" y="160" width="150" height="120" rx="40" fill="#c6e6c9"/>
+    <text x="810" y="900" text-anchor="middle" font-family="Open Sans, system-ui, sans-serif" font-weight="700" font-size="22" fill="#3f7a4a">The Park</text>
+  <svg x="742.5" y="585" width="115" height="150" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg0)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="23"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🏃☕️</text>
+  </svg><svg x="514" y="350" width="92" height="120" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg1)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">☕</text>
+  </svg><svg x="1014" y="400" width="92" height="120" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg2)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🚶</text>
+  </svg><svg x="384" y="700" width="92" height="120" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg3)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">⚽</text>
+  </svg><svg x="1134" y="740" width="92" height="120" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg4)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🧘</text>
+  </svg><svg x="648.6" y="892" width="82.8" height="108" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg5)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🎲</text>
+  </svg><svg x="914" y="1120" width="92" height="120" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg6)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🚴</text>
+  </svg><svg x="308.6" y="1142" width="82.8" height="108" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg7)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🍕</text>
+  </svg><svg x="1248.6" y="1012" width="82.8" height="108" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg8)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🏊</text>
+  </svg><svg x="838.6" y="272" width="82.8" height="108" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg9)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🎾</text>
+  </svg><svg x="414" y="480" width="92" height="120" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg10)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="23"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🚶☕️</text>
+  </svg><svg x="1208.6" y="312" width="82.8" height="108" viewBox="0 0 100 130">
+    <defs><linearGradient id="pg11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M50 127C25 98 6.6 72 6.6 46 6.6 15 25 3 50 3s43.4 12 43.4 43c0 26-18.4 52-43.4 81z" fill="url(#pg11)"/>
+    <circle cx="50" cy="46" r="31" fill="#fff"/>
+    <text x="50" y="47" text-anchor="middle" dominant-baseline="central" font-size="36"
+      font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🏃</text>
+  </svg></svg>
